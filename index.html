@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curtain · Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400&family=Playfair+Display:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- SVG fabric noise filter for curtains -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="fab" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.64 0.4" numOctaves="4" seed="7" result="n"/>
+        <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+        <feBlend in="SourceGraphic" in2="g" mode="multiply" result="b"/>
+        <feComposite in="b" in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ══ STAGE A: GET STARTED ══ -->
+  <div id="stage-start">
+    <div id="s-clock"></div>
+    <div id="s-greeting"></div>
+    <button id="s-btn">Get Started</button>
+  </div>
+
+  <!-- ══ STAGE B: NIGHT CEILING ══ -->
+  <div id="stage-nc">
+    <div class="nc-tex"></div>
+    <div class="nc-moon"></div>
+    <!-- Stars -->
+    <div class="nc-st" style="width:1.5px;height:1.5px;top:7%;left:11%;--d:3.2s;--dl:0s"></div>
+    <div class="nc-st" style="width:1px;height:1px;top:13%;left:29%;--d:4s;--dl:.5s"></div>
+    <div class="nc-st" style="width:2px;height:2px;top:5%;left:48%;--d:2.5s;--dl:1s"></div>
+    <div class="nc-st" style="width:1.5px;height:1.5px;top:18%;left:63%;--d:3.5s;--dl:.3s"></div>
+    <div class="nc-st" style="width:2px;height:2px;top:9%;left:78%;--d:4.5s;--dl:.8s"></div>
+    <div class="nc-st" style="width:1px;height:1px;top:22%;left:35%;--d:3s;--dl:1.2s"></div>
+    <div class="nc-st" style="width:1.5px;height:1.5px;top:15%;left:88%;--d:2.8s;--dl:.6s"></div>
+    <div class="nc-st" style="width:1px;height:1px;top:25%;left:55%;--d:4s;--dl:.2s"></div>
+    <div class="nc-st" style="width:1px;height:1px;top:11%;left:93%;--d:3.2s;--dl:1.5s"></div>
+    <div id="nc-ui">
+      <div class="nc-d">. . .</div>
+      <button id="nc-btn">Get Started</button>
+    </div>
+  </div>
+
+  <!-- ══ STAGE C: ROOM / MAIN SCENE ══ -->
+  <div id="stage-room">
+
+    <!-- Outside photo (z:1) -->
+    <div id="outside">
+      <div id="px">
+        <div id="ph-day"></div>
+        <div id="ph-night"></div>
+        <div id="ph-tint"></div>
+      </div>
+    </div>
+
+    <!-- Light beam (z:2) -->
+    <div id="beam"></div>
+
+    <!-- Steel window frame (z:10) -->
+    <div id="wframe">
+      <div class="mh"></div>
+      <div class="mv"></div>
+      <div class="glass"></div>
+    </div>
+
+    <!-- Curtain rod (z:30) -->
+    <div id="rod"></div>
+
+    <!-- Curtains (z:20) -->
+    <div id="cL">
+      <div class="fab-d" id="fabL"></div>
+      <div class="folds"></div>
+    </div>
+    <div id="cR">
+      <div class="fab-d" id="fabR"></div>
+      <div class="folds"></div>
+    </div>
+
+    <!-- Login / Register Card (z:40) -->
+    <div id="card-wrap">
+      <div id="card">
+
+        <!-- LOGIN FORM -->
+        <div id="form-login">
+          <div class="ct">Welcome Back</div>
+          <div class="cs" id="card-sub">Open your world</div>
+          <div class="fg">
+            <label class="fl">Email</label>
+            <input class="fi" id="login-email" type="email" placeholder="you@email.com" autocomplete="off">
+          </div>
+          <div class="fg">
+            <label class="fl">Password</label>
+            <input class="fi" id="login-password" type="password" placeholder="••••••••">
+          </div>
+          <div class="error-msg" id="login-error"></div>
+          <button id="sign-btn" class="btn-primary">Sign In</button>
+          <div class="cfoot">
+            No account? <a id="go-register">Create one</a>
+          </div>
+        </div>
+
+        <!-- REGISTER FORM (hidden by default) -->
+        <div id="form-register" style="display:none">
+          <div class="ct">Create Account</div>
+          <div class="cs">Join us</div>
+          <div class="fg">
+            <label class="fl">Your Name</label>
+            <input class="fi" id="reg-name" type="text" placeholder="Your name" autocomplete="off">
+          </div>
+          <div class="fg">
+            <label class="fl">Email</label>
+            <input class="fi" id="reg-email" type="email" placeholder="you@email.com" autocomplete="off">
+          </div>
+          <div class="fg">
+            <label class="fl">Password</label>
+            <input class="fi" id="reg-password" type="password" placeholder="min. 6 characters">
+          </div>
+          <div class="error-msg" id="reg-error"></div>
+          <button id="reg-btn" class="btn-primary">Create Account</button>
+          <div class="cfoot">
+            Already have one? <a id="go-login">Sign in</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Success message (z:45) -->
+    <div id="success">
+      <div id="sl-main"></div>
+      <span id="sl-sub">welcome home</span>
+    </div>
+
+    <!-- Dashboard (z:50) -->
+    <div id="dashboard">
+      <div class="dash-inner">
+        <div class="dash-header">
+          <div class="dash-logo">Curtain</div>
+          <div class="dash-user">
+            <span id="dash-name"></span>
+            <button id="logout-btn">Sign Out</button>
+          </div>
+        </div>
+        <div class="dash-hero">
+          <div class="dash-greeting" id="dash-greeting"></div>
+          <div class="dash-sub">You're in. The world is yours.</div>
+        </div>
+        <div class="dash-cards">
+          <div class="dash-card">
+            <div class="dash-card-icon">🌅</div>
+            <div class="dash-card-title">Your View</div>
+            <div class="dash-card-text">The city stretches beyond your window. Every morning a new beginning.</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-icon">⚙️</div>
+            <div class="dash-card-title">Settings</div>
+            <div class="dash-card-text">Manage your account, preferences and personal details.</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-icon">📖</div>
+            <div class="dash-card-title">Your Story</div>
+            <div class="dash-card-text">This is where your journey begins. Add your own content here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /stage-room -->
+
+  <!-- Mode toggle button -->
+  <button id="mode-tog">☀ · ☽</button>
+
+  <!-- Black transition veil -->
+  <div id="veil"></div>
+
+  <!-- Load app.js as a module so Firebase imports work -->
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
