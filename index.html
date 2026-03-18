@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curtain · Login</title>
+  <title>Curtain · Pilani Mkwananzi</title>
   <link rel="stylesheet" href="style.css">
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400&family=Playfair+Display:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- SVG fabric noise filter for curtains -->
   <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
       <filter id="fab" x="0%" y="0%" width="100%" height="100%">
@@ -21,18 +20,17 @@
     </defs>
   </svg>
 
-  <!-- ══ STAGE A: GET STARTED ══ -->
+  <!-- STAGE A: GET STARTED -->
   <div id="stage-start">
     <div id="s-clock"></div>
     <div id="s-greeting"></div>
     <button id="s-btn">Get Started</button>
   </div>
 
-  <!-- ══ STAGE B: NIGHT CEILING ══ -->
+  <!-- STAGE B: NIGHT CEILING -->
   <div id="stage-nc">
     <div class="nc-tex"></div>
     <div class="nc-moon"></div>
-    <!-- Stars -->
     <div class="nc-st" style="width:1.5px;height:1.5px;top:7%;left:11%;--d:3.2s;--dl:0s"></div>
     <div class="nc-st" style="width:1px;height:1px;top:13%;left:29%;--d:4s;--dl:.5s"></div>
     <div class="nc-st" style="width:2px;height:2px;top:5%;left:48%;--d:2.5s;--dl:1s"></div>
@@ -48,10 +46,9 @@
     </div>
   </div>
 
-  <!-- ══ STAGE C: ROOM / MAIN SCENE ══ -->
+  <!-- STAGE C: ROOM -->
   <div id="stage-room">
 
-    <!-- Outside photo (z:1) -->
     <div id="outside">
       <div id="px">
         <div id="ph-day"></div>
@@ -60,20 +57,16 @@
       </div>
     </div>
 
-    <!-- Light beam (z:2) -->
     <div id="beam"></div>
 
-    <!-- Steel window frame (z:10) -->
     <div id="wframe">
       <div class="mh"></div>
       <div class="mv"></div>
       <div class="glass"></div>
     </div>
 
-    <!-- Curtain rod (z:30) -->
     <div id="rod"></div>
 
-    <!-- Curtains (z:20) -->
     <div id="cL">
       <div class="fab-d" id="fabL"></div>
       <div class="folds"></div>
@@ -83,11 +76,10 @@
       <div class="folds"></div>
     </div>
 
-    <!-- Login / Register Card (z:40) -->
+    <!-- LOGIN / REGISTER CARD -->
     <div id="card-wrap">
       <div id="card">
 
-        <!-- LOGIN FORM -->
         <div id="form-login">
           <div class="ct">Welcome Back</div>
           <div class="cs" id="card-sub">Open your world</div>
@@ -101,12 +93,9 @@
           </div>
           <div class="error-msg" id="login-error"></div>
           <button id="sign-btn" class="btn-primary">Sign In</button>
-          <div class="cfoot">
-            No account? <a id="go-register">Create one</a>
-          </div>
+          <div class="cfoot">No account? <a id="go-register">Create one</a></div>
         </div>
 
-        <!-- REGISTER FORM (hidden by default) -->
         <div id="form-register" style="display:none">
           <div class="ct">Create Account</div>
           <div class="cs">Join us</div>
@@ -124,64 +113,233 @@
           </div>
           <div class="error-msg" id="reg-error"></div>
           <button id="reg-btn" class="btn-primary">Create Account</button>
-          <div class="cfoot">
-            Already have one? <a id="go-login">Sign in</a>
-          </div>
+          <div class="cfoot">Already have one? <a id="go-login">Sign in</a></div>
         </div>
 
       </div>
     </div>
 
-    <!-- Success message (z:45) -->
+    <!-- SUCCESS -->
     <div id="success">
       <div id="sl-main"></div>
       <span id="sl-sub">welcome home</span>
     </div>
 
-    <!-- Dashboard (z:50) -->
+    <!-- DASHBOARD -->
     <div id="dashboard">
-      <div class="dash-inner">
-        <div class="dash-header">
-          <div class="dash-logo">Curtain</div>
-          <div class="dash-user">
-            <span id="dash-name"></span>
-            <button id="logout-btn">Sign Out</button>
-          </div>
+
+      <!-- SIDEBAR -->
+      <div class="dash-sidebar">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-mark">P</div>
+          <div class="sidebar-logo-text">Pilani<span>Portfolio</span></div>
         </div>
-        <div class="dash-hero">
-          <div class="dash-greeting" id="dash-greeting"></div>
-          <div class="dash-sub">You're in. The world is yours.</div>
-        </div>
-        <div class="dash-cards">
-          <div class="dash-card">
-            <div class="dash-card-icon">🌅</div>
-            <div class="dash-card-title">Your View</div>
-            <div class="dash-card-text">The city stretches beyond your window. Every morning a new beginning.</div>
-          </div>
-          <div class="dash-card">
-            <div class="dash-card-icon">⚙️</div>
-            <div class="dash-card-title">Settings</div>
-            <div class="dash-card-text">Manage your account, preferences and personal details.</div>
-          </div>
-          <div class="dash-card">
-            <div class="dash-card-icon">📖</div>
-            <div class="dash-card-title">Your Story</div>
-            <div class="dash-card-text">This is where your journey begins. Add your own content here.</div>
-          </div>
-        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" data-section="home">
+            <span class="nav-icon">⌂</span>Home
+          </a>
+          <a class="nav-item" data-section="projects">
+            <span class="nav-icon">◈</span>Projects
+          </a>
+          <a class="nav-item" data-section="skills">
+            <span class="nav-icon">◎</span>Skills
+          </a>
+          <a class="nav-item" data-section="contact">
+            <span class="nav-icon">◉</span>Contact
+          </a>
+        </nav>
+        <button id="logout-btn">Sign Out</button>
       </div>
-    </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="dash-main">
+
+        <!-- HOME SECTION -->
+        <section class="dash-section active" id="section-home">
+          <div class="section-hero">
+            <div class="hero-greeting" id="dash-greeting"></div>
+            <div class="hero-name">Pilani G Mkwananzi</div>
+            <div class="hero-title">Creative Frontend Developer & UI/UX Designer</div>
+            <div class="hero-bio">"I build web experiences that feel like worlds — cinematic, interactive, and impossible to forget."</div>
+            <div class="hero-actions">
+              <a href="mailto:mkwananzipilani10@gmail.com" class="hero-btn primary">Get In Touch</a>
+              <a href="https://github.com/Junto0010" target="_blank" class="hero-btn secondary">View GitHub</a>
+            </div>
+          </div>
+          <div class="home-stats">
+            <div class="stat-card">
+              <div class="stat-num">2</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">Ideas Ahead</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section class="dash-section" id="section-projects">
+          <div class="section-header">
+            <div class="section-title">Projects</div>
+            <div class="section-sub">Things I've built</div>
+          </div>
+          <div class="projects-grid">
+
+            <div class="project-card">
+              <div class="project-number">01</div>
+              <div class="project-content">
+                <div class="project-name">Curtain Login</div>
+                <div class="project-desc">A cinematic login experience with a curtain reveal animation, day/night mode, mouse parallax, and real Firebase authentication. Built entirely from scratch.</div>
+                <div class="project-tags">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Firebase</span>
+                </div>
+                <a href="https://curtain-logic.netlify.app" target="_blank" class="project-link">View Live →</a>
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-number">02</div>
+              <div class="project-content">
+                <div class="project-name">Flux</div>
+                <div class="project-desc">A modern ecommerce platform with a clean, minimal design. Built and deployed as a fully functional online store.</div>
+                <div class="project-tags">
+                  <span class="tag">Ecommerce</span>
+                  <span class="tag">Web Design</span>
+                </div>
+                <a href="https://flux-psi-one.vercel.app" target="_blank" class="project-link">View Live →</a>
+              </div>
+            </div>
+
+            <div class="project-card upcoming">
+              <div class="project-number">03</div>
+              <div class="project-content">
+                <div class="project-name">Coming Soon</div>
+                <div class="project-desc">The next project is already forming. Something 3D. Something immersive. Stay tuned.</div>
+                <div class="project-tags">
+                  <span class="tag">In Progress</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="dash-section" id="section-skills">
+          <div class="section-header">
+            <div class="section-title">Skills</div>
+            <div class="section-sub">What I work with</div>
+          </div>
+          <div class="skills-grid">
+
+            <div class="skill-card">
+              <div class="skill-icon">◱</div>
+              <div class="skill-name">HTML</div>
+              <div class="skill-level">
+                <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+                <span>Proficient</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-icon">◈</div>
+              <div class="skill-name">CSS</div>
+              <div class="skill-level">
+                <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+                <span>Proficient</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-icon">◎</div>
+              <div class="skill-name">JavaScript</div>
+              <div class="skill-level">
+                <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+                <span>Learning</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-icon">◉</div>
+              <div class="skill-name">Firebase</div>
+              <div class="skill-level">
+                <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+                <span>Learning</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-icon">⬡</div>
+              <div class="skill-name">UI/UX Design</div>
+              <div class="skill-level">
+                <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+                <span>Developing</span>
+              </div>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-icon">◇</div>
+              <div class="skill-name">3D Web</div>
+              <div class="skill-level">
+                <div class="skill-bar"><div class="skill-fill" style="width:20%"></div></div>
+                <span>Exploring</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="dash-section" id="section-contact">
+          <div class="section-header">
+            <div class="section-title">Contact</div>
+            <div class="section-sub">Let's build something together</div>
+          </div>
+          <div class="contact-grid">
+
+            <a href="mailto:mkwananzipilani10@gmail.com" class="contact-card primary-contact">
+              <div class="contact-icon">✉</div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">mkwananzipilani10@gmail.com</div>
+              <div class="contact-action">Send Email →</div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/pilani-gagisa-mkwananzi" target="_blank" class="contact-card">
+              <div class="contact-icon">in</div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">pilani-gagisa-mkwananzi</div>
+              <div class="contact-action">View Profile →</div>
+            </a>
+
+            <a href="https://github.com/Junto0010" target="_blank" class="contact-card">
+              <div class="contact-icon">⌥</div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value">Junto0010</div>
+              <div class="contact-action">View Code →</div>
+            </a>
+
+          </div>
+          <div class="contact-note">
+            Based anywhere there's a screen and a good idea. Open to freelance, collaboration, and full-time opportunities.
+          </div>
+        </section>
+
+      </div><!-- /dash-main -->
+    </div><!-- /dashboard -->
 
   </div><!-- /stage-room -->
 
-  <!-- Mode toggle button -->
   <button id="mode-tog">☀ · ☽</button>
-
-  <!-- Black transition veil -->
   <div id="veil"></div>
 
-  <!-- Load app.js as a module so Firebase imports work -->
   <script type="module" src="app.js"></script>
-
 </body>
 </html>
